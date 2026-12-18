@@ -1,0 +1,344 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+import portrait from '../assets/portrait-face.jpg';
+import { homeWriting } from '../data/writing';
+---
+<Base current="home">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-row wrap">
+      <div class="hero-text">
+        <h1 id="hero-title" class="hero-title">Rohan<br />Pankaj</h1>
+        <p class="hero-lede">I'm a researcher interested in exploring the development and use of <span class="hl">quantum technologies.</span> I'm also interested in science and tech policy.</p>
+        <div class="hero-ctas">
+          <a class="btn solid" href={url("/research/")}>Current research <span class="mono">→</span></a>
+          <a class="btn" href={url("/writing/")}>Writing</a>
+          <a class="btn" href={url("/projects/")}>Projects</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="hero-photo">
+          <Image class="hero-img" src={portrait} alt="Rohan Pankaj" widths={[300, 600, 900]} sizes="300px" loading="eager" fetchpriority="high" />
+        </div>
+        <div class="hero-chain">
+          <canvas id="ion-canvas" aria-hidden="true"></canvas>
+          <div class="chain-label">⁴⁰Ca⁺ CHAIN &nbsp;·&nbsp; AXIAL MODES</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURRENTLY STRIP -->
+  <section class="strip">
+    <div class="strip-inner wrap">
+      <span class="now"><span class="now-dot"></span>Currently</span>
+      <span>Researching ferroelectrics at Brown's Atomic Scale Quantum Materials Lab</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span>Incoming, TIQI @ ETH&nbsp;Zürich</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span>Applying to physics PhD programs</span>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section class="wrap" style="padding-top:64px; padding-bottom:10px;">
+    <div class="rule-head" style="margin-bottom:6px;">
+      <h2 class="sec-label">§ Selected writing</h2>
+      <a class="all" href={url("/writing/")}>All writing →</a>
+    </div>
+    {homeWriting.map((p) => (
+      <a
+        class="w-row"
+        href={p.url ?? url('/writing/')}
+        target={p.url ? '_blank' : undefined}
+        rel={p.url ? 'noopener' : undefined}
+      >
+        <div style="min-width:0;">
+          <span class="w-kicker">{p.homeKicker ?? `${p.venueLong} ↗`}</span>
+          <span class="w-title">{p.title}</span>
+        </div>
+        <span class="w-date">{p.date}</span>
+      </a>
+    ))}
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="wrap" style="padding-top:48px; padding-bottom:30px;">
+    <div class="rule-head" style="margin-bottom:20px;">
+      <h2 class="sec-label">§ Selected projects</h2>
+      <a class="all" href={url("/projects/")}>All projects →</a>
+    </div>
+    <div class="p-grid stack-sm">
+      <a class="p-card featured" href={url("/projects/")}>
+        <span class="badge hot">1ST · MIT iQuHACK</span>
+        <h3>Quantum Circuit Fidelity Prediction</h3>
+        <p>CNN and graph-neural-network models that predict the fidelity of a quantum circuit before it ever runs on hardware.</p>
+      </a>
+      <a class="p-card" href={url("/projects/")}>
+        <span class="badge">OPEN SOURCE · JOSS</span>
+        <h3>MC/DC Neutron Transport</h3>
+        <p>Contributor to a Python Monte-Carlo neutron-transport package for reactor design, published in the Journal of Open Source Software.</p>
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .mono { font-family: var(--mono); }
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  /* "Portrait left" photo layout from the design options */
+  .hero-row { position: relative; z-index: 1; padding-top: 84px; padding-bottom: 76px; display: flex; flex-direction: row-reverse; gap: 64px; align-items: center; flex-wrap: wrap; }
+  .hero-text { flex: 1; min-width: 300px; }
+  .hero-title { font-family: var(--serif); font-weight: 600; font-size: clamp(54px, 8vw, 92px); line-height: 0.95; letter-spacing: -0.03em; margin: 0 0 22px; }
+  .hero-lede { font-family: var(--serif); font-size: clamp(20px, 2.4vw, 26px); line-height: 1.35; letter-spacing: -0.01em; color: var(--ink2); margin: 0 0 26px; max-width: 30ch; }
+  .hl { font-style: italic; color: var(--accent); }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); color: var(--ink); font-size: 13px; font-weight: 500; padding: 11px 20px; border-radius: 999px; text-decoration: none; transition: border-color .15s, background .15s; }
+  .btn:hover { border-color: var(--ink); }
+  .btn.solid { background: var(--ink); border-color: var(--ink); color: var(--paper); letter-spacing: 0.01em; }
+  .btn.solid:hover { background: var(--ink2); }
+
+  .hero-media { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; width: 300px; }
+  .hero-photo { position: relative; width: 300px; height: 375px; }
+  .hero-img { width: 100%; height: 100%; border-radius: 14px; object-fit: cover; object-position: center 45%; display: block; box-shadow: 0 14px 44px rgba(27, 25, 22, 0.16); }
+  .hero-chain { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  #ion-canvas { width: 260px; height: 64px; display: block; pointer-events: none; }
+  .chain-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--muted2); text-align: center; }
+
+  :global(.type-caret) { display: inline-block; width: 0.05em; height: 0.78em; background: var(--accent); margin-left: 0.08em; vertical-align: -0.04em; animation: caret-blink 1s steps(1) infinite; }
+  @keyframes caret-blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { :global(.type-caret) { animation: none; } }
+
+  .strip { border-bottom: 1px solid var(--line); background: var(--band); }
+  .strip-inner { padding-top: 18px; padding-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; font-size: 13.5px; color: var(--muted); }
+  .now { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: inline-flex; align-items: center; gap: 8px; }
+  .now-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .sep { color: var(--line2); }
+
+  .all { font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-decoration: none; letter-spacing: 0.04em; }
+  .all:hover { color: var(--accent); }
+  .w-row { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .w-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted2); display: block; margin-bottom: 5px; }
+  .w-title { font-family: var(--serif); font-size: 21px; transition: color .15s; }
+  .w-row:hover .w-title { color: var(--accent); }
+  .w-date { font-family: var(--mono); font-size: 12px; color: var(--muted2); white-space: nowrap; }
+
+  .p-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .p-card { display: block; text-decoration: none; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px; transition: border-color .15s; }
+  .p-card.featured { background: var(--wash); border-color: color-mix(in srgb, var(--accent) 18%, transparent); }
+  .p-card:hover { border-color: var(--line2); }
+  .p-card.featured:hover { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .p-card h3 { font-family: var(--serif); font-size: 23px; font-weight: 600; margin: 16px 0 8px; letter-spacing: -0.01em; }
+  .p-card p { font-size: 14px; line-height: 1.6; color: var(--muted); margin: 0; }
+
+  @media (max-width: 760px) {
+    .hero-row { flex-direction: column; align-items: flex-start; gap: 36px; padding-top: 48px; padding-bottom: 48px; }
+    .hero-text { min-width: 0; }
+    .hero-media { width: 100%; max-width: 260px; }
+    .hero-photo { width: 100%; height: auto; aspect-ratio: 4 / 5; }
+    .w-row { flex-direction: column; gap: 6px; }
+    .strip-inner { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .sep { display: none; }
+  }
+</style>
+
+<script>
+  // Typed "Hi, I'm Rohan" intro, then swap to the real name.
+  function intro() {
+    const h = document.getElementById('hero-title');
+    if (!h) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq.matches) return;
+    const finalHTML = h.innerHTML;
+    const text = "Hi, I'm Rohan";
+    const timers: number[] = [];
+    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+    let done = false;
+    h.style.minHeight = h.offsetHeight + 'px';
+    h.setAttribute('aria-label', 'Rohan Pankaj');
+    const typed = document.createElement('span');
+    typed.setAttribute('aria-hidden', 'true');
+    const caret = document.createElement('span');
+    caret.className = 'type-caret';
+    caret.setAttribute('aria-hidden', 'true');
+    h.textContent = '';
+    h.append(typed, caret);
+    const finish = () => {
+      if (done) return;
+      done = true;
+      timers.forEach(clearTimeout);
+      mq.removeEventListener('change', onMq);
+      h.innerHTML = finalHTML;
+      h.style.transition = ''; h.style.opacity = ''; h.style.transform = ''; h.style.minHeight = '';
+      h.removeAttribute('aria-label');
+    };
+    const onMq = () => { if (mq.matches) finish(); };
+    mq.addEventListener('change', onMq);
+    let i = 0;
+    const swap = () => {
+      h.style.transition = 'opacity .35s ease, transform .35s ease';
+      h.style.opacity = '0';
+      h.style.transform = 'translateY(-6px)';
+      later(() => {
+        h.innerHTML = finalHTML;
+        h.style.transform = 'translateY(8px)';
+        requestAnimationFrame(() => requestAnimationFrame(() => { h.style.opacity = '1'; h.style.transform = 'none'; }));
+        later(finish, 450);
+      }, 360);
+    };
+    const type = () => {
+      typed.textContent = text.slice(0, ++i);
+      if (i < text.length) later(type, 70 + Math.random() * 60);
+      else later(swap, 1100);
+    };
+    later(type, 500);
+  }
+
+  // Trapped-ion chain: collective axial normal modes of a linear 40Ca+ chain.
+  function ionChain() {
+    const canvas = document.getElementById('ion-canvas') as HTMLCanvasElement | null;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let ACCENT = [193, 59, 47];
+    let INK = [27, 25, 22];
+    const hx = (s: string) => { s = (s || '').trim().replace('#', ''); return s.length === 6 ? [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16)) : null; };
+    const readColors = () => { const cs = getComputedStyle(canvas); ACCENT = hx(cs.getPropertyValue('--accent')) || ACCENT; INK = hx(cs.getPropertyValue('--ink')) || INK; };
+    readColors();
+
+    let W = 0, H = 0;
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      W = r.width; H = r.height;
+      canvas.width = Math.max(1, Math.floor(W * dpr));
+      canvas.height = Math.max(1, Math.floor(H * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Equilibrium positions, spaced more tightly toward the centre (as in a real Paul trap).
+    const N = 9;
+    const eq: number[] = [];
+    for (let i = 0; i < N; i++) {
+      const u = (i - (N - 1) / 2) / ((N - 1) / 2);
+      eq.push(Math.sign(u) * Math.pow(Math.abs(u), 1.35));
+    }
+
+    // COM, stretch (ω ≈ √3 ω_COM) and 2nd-order modes.
+    const wCOM = 0.013;
+    const axialModes = [
+      { w: wCOM, phase: Math.random() * Math.PI * 2, amp: 2.6, shape: (_i: number, _u: number) => 1 },
+      { w: wCOM * 1.732, phase: Math.random() * Math.PI * 2, amp: 2.2, shape: (i: number, _u: number) => eq[i] },
+      { w: wCOM * 2.41, phase: Math.random() * Math.PI * 2, amp: 1.3, shape: (_i: number, u: number) => Math.sin(Math.PI * u) },
+    ];
+    const uOf = (i: number) => (i - (N - 1) / 2) / ((N - 1) / 2);
+
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let t = 0;
+    const glint = { active: false, a: 0, b: 0, t: 0 };
+    let nextGlint = 120;
+    let raf = 0;
+
+    const draw = () => {
+      t += 1;
+      ctx.clearRect(0, 0, W, H);
+      if (t % 30 === 1) readColors();
+
+      const cx = W * 0.5;
+      const cy = H * 0.5;
+      const half = Math.min(W * 0.62, 760) / 2;
+
+      ctx.strokeStyle = `rgba(${INK[0]},${INK[1]},${INK[2]},0.05)`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx - half, cy);
+      ctx.lineTo(cx + half, cy);
+      ctx.stroke();
+
+      const pos: { x: number; y: number }[] = [];
+      for (let i = 0; i < N; i++) {
+        const u = uOf(i);
+        let dx = 0;
+        for (const md of axialModes) dx += md.amp * md.shape(i, u) * Math.sin(t * md.w + md.phase);
+        const dy = 1.1 * Math.sin(t * wCOM * 0.9 + 0.5);
+        pos.push({ x: cx + eq[i] * half + dx, y: cy + dy });
+      }
+
+      for (let i = 0; i < N - 1; i++) {
+        const a = pos[i], b = pos[i + 1];
+        ctx.strokeStyle = `rgba(${INK[0]},${INK[1]},${INK[2]},0.07)`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+
+      // Occasional entangling-gate "glint" between neighbouring ions.
+      if (!glint.active && t > nextGlint) {
+        glint.active = true;
+        glint.a = Math.floor(Math.random() * N);
+        glint.b = Math.min(N - 1, Math.max(0, glint.a + (Math.random() < 0.5 ? 1 : 2)));
+        glint.t = 0;
+      }
+      if (glint.active) {
+        glint.t += 1;
+        const p = glint.t / 60;
+        if (p >= 1) {
+          glint.active = false;
+          nextGlint = t + 140 + Math.random() * 160;
+        } else {
+          const a = pos[glint.a], b = pos[glint.b];
+          const e = Math.sin(p * Math.PI);
+          ctx.strokeStyle = `rgba(${ACCENT[0]},${ACCENT[1]},${ACCENT[2]},${0.5 * e})`;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      for (let i = 0; i < N; i++) {
+        const p = pos[i];
+        const involved = glint.active && (i === glint.a || i === glint.b);
+        const e = involved ? Math.sin((glint.t / 60) * Math.PI) : 0;
+        const baseR = 3.4;
+        const haloR = baseR + 9 + e * 6;
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloR);
+        if (involved) {
+          g.addColorStop(0, `rgba(${ACCENT[0]},${ACCENT[1]},${ACCENT[2]},${0.28 + 0.3 * e})`);
+          g.addColorStop(1, `rgba(${ACCENT[0]},${ACCENT[1]},${ACCENT[2]},0)`);
+        } else {
+          g.addColorStop(0, `rgba(${INK[0]},${INK[1]},${INK[2]},0.12)`);
+          g.addColorStop(1, `rgba(${INK[0]},${INK[1]},${INK[2]},0)`);
+        }
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = involved
+          ? `rgba(${ACCENT[0]},${ACCENT[1]},${ACCENT[2]},0.95)`
+          : `rgba(${INK[0]},${INK[1]},${INK[2]},0.55)`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, baseR + e * 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // With reduced motion, draw one still frame and stop.
+      if (!still.matches && !document.hidden) raf = requestAnimationFrame(draw);
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !still.matches) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+    });
+    draw();
+  }
+
+  intro();
+  ionChain();
+</script>

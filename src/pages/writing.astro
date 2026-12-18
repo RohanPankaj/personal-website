@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import { writing, categories, type Category } from '../data/writing';
+
+const cats = Object.keys(categories) as Category[];
+const count = (c: Category) => writing.filter((p) => p.category === c).length;
+---
+<Base title="Writing" current="writing" footerGap={50} description="Policy, explainers, and some stray thoughts by Rohan Pankaj.">
+  <section class="wrap" style="padding-top:72px; padding-bottom:10px;">
+    <div class="eyebrow">Writing</div>
+    <h1 class="page-title" style="max-width:22ch;">Policy, explainers, and some stray thoughts.</h1>
+    <p class="lede" style="max-width:62ch;">I write to figure out what I think. Most of it falls into three buckets: <span style="color:#C13B2F;">science &amp; tech policy</span>, <span style="color:#24457F;">explainers</span> that try to make hard ideas plain, and <span style="color:#6E5310;">random thoughts</span> that don't fit anywhere else.</p>
+  </section>
+
+  <div class="wrap tabs">
+    <fieldset class="chips">
+      <legend class="sr">Show writing by type</legend>
+      <label class="chip"><input class="sr" type="radio" name="wfilter" value="all" checked /><span class="dot" aria-hidden="true"></span>All <span class="n">{writing.length}</span></label>
+      {cats.map((c) => (
+        <label class={`chip ${c}`}><input class="sr" type="radio" name="wfilter" value={c} /><span class="dot" aria-hidden="true"></span>{categories[c].tab} <span class="n">{count(c)}</span></label>
+      ))}
+    </fieldset>
+
+    <div class="rows" aria-live="polite">
+      {writing.map((p) => {
+        const inner = (
+          <Fragment>
+            <div class="tag">{categories[p.category].tag}</div>
+            <div>
+              <h3>{p.title}</h3>
+              <p set:html={p.summary} />
+            </div>
+            <div class="meta">
+              {p.date}<br />
+              {p.url ? <span class="readlink">{p.venue ?? 'Read'} ↗</span> : <span class="soon">Coming soon</span>}
+            </div>
+          </Fragment>
+        );
+        return p.url
+          ? <a class={`row ${p.category}`} href={p.url} target="_blank" rel="noopener">{inner}</a>
+          : <article class={`row ${p.category}`}>{inner}</article>;
+      })}
+      {cats.filter((c) => count(c) === 0).map((c) => (
+        <div class={`row-empty ${c}`}><em>No {categories[c].label.toLowerCase()} yet.</em>Short, looser notes will show up here.</div>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  /* category colours: differ in lightness as well as hue, all pass 4.5:1 on the cream paper */
+  .pol { --cat: #C13B2F; }
+  .exp { --cat: #24457F; }
+  .tho { --cat: #6E5310; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; padding: 26px 0 18px; border: 0; border-bottom: 1px solid var(--ink); margin: 0; min-width: 0; }
+  .chip { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid var(--line2); border-radius: 999px; font-size: 13px; font-weight: 500; cursor: pointer; color: var(--ink2); background: var(--paper); }
+  .chip:hover { border-color: var(--ink); }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cat, var(--ink)); }
+  .chip .n { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .chip:has(input:checked) { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .chip:has(input:checked) .n { color: var(--line2); }
+  .chip:has(input:checked) .dot { box-shadow: 0 0 0 2px var(--paper); }
+  .chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .row { display: grid; grid-template-columns: 150px 1fr auto; gap: 6px 26px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .row h3 { font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 6px; transition: color .15s; }
+  .row p { font-size: 14.5px; line-height: 1.65; color: var(--muted); margin: 0; max-width: 64ch; }
+  a.row:hover h3 { color: var(--cat); }
+  .tag { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cat); padding-top: 6px; }
+  .tag::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--cat); }
+  .meta { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; text-align: right; line-height: 1.6; }
+  .soon { color: var(--muted2); }
+  .readlink { color: var(--accent); }
+  .row-empty { display: none; padding: 30px 0; font-size: 14.5px; color: var(--muted); }
+  .row-empty em { font-family: var(--serif); font-size: 20px; color: var(--ink2); display: block; margin-bottom: 4px; }
+
+  /* Filtering with no JavaScript: the checked radio hides the other categories. */
+  .tabs:has(input[value='pol']:checked) .row:not(.pol),
+  .tabs:has(input[value='exp']:checked) .row:not(.exp),
+  .tabs:has(input[value='tho']:checked) .row:not(.tho) { display: none; }
+  .tabs:has(input[value='pol']:checked) .row-empty.pol,
+  .tabs:has(input[value='exp']:checked) .row-empty.exp,
+  .tabs:has(input[value='tho']:checked) .row-empty.tho { display: block; }
+
+  @media (max-width: 720px) {
+    .row { grid-template-columns: 1fr; }
+    .row .meta { text-align: left; }
+  }
+</style>
