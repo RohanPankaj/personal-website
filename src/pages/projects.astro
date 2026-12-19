@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+<Base title="Projects" current="projects" description="Hackathon wins, research software, and side projects between physics, machine learning, and code.">
+  <section class="wrap" style="padding-top:72px; padding-bottom:28px;">
+    <div class="eyebrow">Projects</div>
+    <h1 class="page-title" style="max-width:18ch;">Things I've built when I wasn't supposed to be building things.</h1>
+    <p class="lede" style="max-width:60ch;">Hackathon wins, research software, and side projects that sit somewhere between physics, machine learning, and code.</p>
+  </section>
+
+  <section class="wrap" style="padding-top:6px; padding-bottom:30px;">
+    <article class="card featured" style="padding:32px 36px 30px;">
+      <div class="title-row">
+        <h2 style="margin:0;">Quantum Circuit Fidelity Prediction</h2>
+        <span class="badge hot" style="padding:5px 12px;">1ST PLACE · MIT iQuHACK 2026</span>
+      </div>
+      <p class="body" style="max-width:72ch;">Running a circuit on real quantum hardware is expensive and noisy, so knowing in advance how well a given circuit will execute is genuinely valuable. Our team trained convolutional and graph-neural-network models to predict the fidelity of a quantum circuit directly from its structure — letting you estimate output quality before consuming any quantum resources. It won first place at MIT's iQuHACK quantum hackathon.</p>
+      <div class="pills"><span class="pill hot">CNN</span><span class="pill hot">Graph neural networks</span><span class="pill hot">Quantum circuits</span></div>
+    </article>
+
+    <div class="pair stack-sm">
+      <article class="card small">
+        <span class="badge">OPEN SOURCE · JOSS</span>
+        <h2 class="h-small" style="margin:16px 0 10px;">MC/DC Neutron Transport</h2>
+        <p class="body-small">Contributor to a Python Monte-Carlo neutron-transport package for reactor design, published in the Journal of Open Source Software.</p>
+        <a class="textlink" href="https://doi.org/10.21105/joss.06415" target="_blank" rel="noopener">Read the paper ↗</a>
+      </article>
+      <article class="card small">
+        <span class="badge">PARTICLE PHYSICS · CERN</span>
+        <h2 class="h-small" style="margin:16px 0 10px;">LHC Anomaly Detection</h2>
+        <p class="body-small">Unsupervised models that flag anomalous events in CMS detector data — searching for new physics without a labelled target.</p>
+        <a class="textlink" href={url("/research/")}>More in research →</a>
+      </article>
+    </div>
+
+    <article class="card" style="padding:30px 36px; margin-bottom:0;">
+      <div class="title-row" style="margin-bottom:10px;">
+        <h2 class="h-small" style="margin:0;">This Website</h2>
+        <span class="badge ghost">HAND-CODED</span>
+      </div>
+      <p class="body-small" style="max-width:72ch;">Built and maintained from scratch — including the trapped-ion chain animation on the home page, which simulates the collective axial normal modes of a linear ⁴⁰Ca⁺ chain. Source lives on GitHub.</p>
+      <a class="textlink" href="https://github.com/RohanPankaj/personal-website" target="_blank" rel="noopener">View source ↗</a>
+    </article>
+  </section>
+</Base>
+
+<style>
+  .title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .pair .card { margin-bottom: 0; }
+  .card.small { padding: 30px 32px; }
+  .h-small { font-size: 25px !important; }
+  .body-small { font-size: 14.5px; line-height: 1.68; color: var(--muted); margin: 0 0 14px; }
+</style>

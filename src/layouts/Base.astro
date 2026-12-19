@@ -1,0 +1,112 @@
+---
+import '../styles/global.css';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: 'home' | 'about' | 'research' | 'projects' | 'experience' | 'writing';
+  footerGap?: number;
+}
+
+const {
+  title,
+  description = 'Rohan Pankaj is a researcher exploring the development and use of quantum technologies, and science and tech policy.',
+  current,
+  footerGap = 30,
+} = Astro.props;
+
+const pageTitle = title ? `${title} · Rohan Pankaj` : 'Rohan Pankaj';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const links = [
+  { id: 'home', label: 'Home', href: url('/') },
+  { id: 'about', label: 'About', href: url('/about/') },
+  { id: 'research', label: 'Research', href: url('/research/') },
+  { id: 'projects', label: 'Projects', href: url('/projects/') },
+  { id: 'experience', label: 'Experience', href: url('/experience/') },
+  { id: 'writing', label: 'Writing', href: url('/writing/') },
+] as const;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
+    <meta name="theme-color" content="#fbf9f4" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap"
+    />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="page">
+      <nav class="site-nav" aria-label="Main">
+        <div class="nav-inner">
+          <div class="nav-links">
+            {links.map((l) => (
+              <a href={l.href} aria-current={current === l.id ? 'page' : undefined}>{l.label}</a>
+            ))}
+          </div>
+        </div>
+      </nav>
+
+      <main id="main">
+        <slot />
+      </main>
+
+      <footer class="site-foot" style={`margin-top:${footerGap}px;`}>
+        <div class="foot-inner">
+          <div class="foot-cta">Let's talk quantum.</div>
+          <div class="foot-links">
+            <a href="mailto:rohan@rohanpankaj.com">Email ↗</a>
+            <a href="https://github.com/RohanPankaj" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/rohan-pankaj/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </div>
+        <div class="foot-copy">© 2026 Rohan Pankaj · Providence → Zürich</div>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .page { min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); }
+  main { flex: 1; }
+
+  .site-nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { max-width: 1080px; margin: 0 auto; padding: 18px 40px; display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
+  .nav-links { display: flex; gap: 26px; align-items: center; }
+  .nav-links a { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  .nav-links a:hover, .nav-links a[aria-current='page'] { color: var(--accent); }
+
+  .site-foot { border-top: 1px solid var(--line); background: var(--band); }
+  .foot-inner { max-width: 1080px; margin: 0 auto; padding: 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  .foot-cta { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .foot-links { display: flex; gap: 22px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; }
+  .foot-links a { color: var(--muted); text-decoration: none; }
+  .foot-links a:hover { color: var(--accent); }
+  .foot-copy { max-width: 1080px; margin: 0 auto; padding: 0 40px 30px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: 0.05em; }
+
+  @media (max-width: 760px) {
+    .nav-inner { padding-top: 14px; padding-bottom: 14px; justify-content: flex-start; }
+    .nav-links { flex-wrap: wrap; gap: 8px 18px; }
+  }
+</style>

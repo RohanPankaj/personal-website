@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Research" current="research" description="From atoms and detectors to a future in trapped ions: Rohan Pankaj's research.">
+  <section class="wrap" style="padding-top:72px; padding-bottom:28px;">
+    <div class="eyebrow">Research</div>
+    <h1 class="page-title" style="max-width:18ch;">From atoms and detectors to a future in trapped ions.</h1>
+    <p class="lede" style="max-width:62ch;">My research has circled one question from several directions: how do we measure and control quantum systems precisely enough to make them useful? The thread runs from condensed-matter devices to particle detectors, and now to trapped-ion quantum computing.</p>
+  </section>
+
+  <section class="wrap" style="padding-top:10px; padding-bottom:30px;">
+    <article class="card featured">
+      <div class="card-meta"><div class="when">Incoming · 2026</div><div class="where">ETH Zürich</div></div>
+      <h2>Extended Ion Chains · TIQI Group</h2>
+      <p class="body">Trapped ions are among the highest-fidelity qubits we have, but scaling them means holding longer chains of ions in a single trap while keeping every ion individually addressable and coherent. In the Trapped Ion Quantum Information group I'll work on extended ion chains — pushing the number of ⁴⁰Ca⁺ ions per register and characterizing the collective motional modes that mediate entangling gates as chains grow.</p>
+      <div class="pills"><span class="pill hot">Trapped ions</span><span class="pill hot">Quantum computing</span><span class="pill hot">Motional modes</span></div>
+    </article>
+
+    <article class="card">
+      <div class="card-meta"><div class="when">2023 – 2026 · Undergraduate thesis</div><div class="where">Brown · Atomic Scale Quantum Materials Lab</div></div>
+      <h2>Ferroelectric Switching in PZT Thin Films</h2>
+      <p class="body">In the Caretta Lab I studied ferroelectric devices at the atomic scale, measuring polarization switching in lead-zirconate-titanate (PZT) thin films. Ferroelectrics are candidate materials for ultra-low-power memory and neuromorphic computing, and understanding their switching dynamics at the device level is the bridge between materials physics and real hardware. This work formed my senior thesis.</p>
+      <div class="pills"><span class="pill">Ferroelectrics</span><span class="pill">PZT thin films</span><span class="pill">Device measurement</span></div>
+    </article>
+
+    <article class="card">
+      <div class="card-meta"><div class="when">Summer 2024</div><div class="where">CERN · CMS Collaboration</div></div>
+      <h2>Anomaly Detection in LHC Detector Data</h2>
+      <p class="body">With the CMS group at CERN I built unsupervised machine-learning models to search for anomalous events in data from the Large Hadron Collider — looking for the statistical fingerprints of physics the standard model doesn't predict, without telling the model what to look for in advance. A summer spent learning how big collaborations actually do science.</p>
+      <div class="pills"><span class="pill">Particle physics</span><span class="pill">Unsupervised ML</span><span class="pill">Anomaly detection</span></div>
+    </article>
+
+    <article class="card" style="margin-bottom:0;">
+      <div class="card-meta"><div class="when">2023 – 2024</div><div class="where">CEMeNT · Oregon State</div></div>
+      <h2>MC/DC — Monte-Carlo Neutron Transport</h2>
+      <p class="body">I contributed to MC/DC, an open-source Python framework for Monte-Carlo neutron-transport simulation used in reactor design and analysis. The work was published in the Journal of Open Source Software — my first taste of research software engineering as a first-class scientific contribution.</p>
+      <div class="pills"><a class="pill hot" href="https://doi.org/10.21105/joss.06415" target="_blank" rel="noopener">JOSS paper ↗</a><span class="pill">Numerical methods</span><span class="pill">Open source</span></div>
+    </article>
+  </section>
+</Base>

@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+
+const jobs = [
+  {
+    when: '2026 —',
+    role: 'Incoming Researcher — TIQI Group',
+    org: 'ETH Zürich · Trapped Ion Quantum Information',
+    hot: true,
+    text: 'Joining the trapped-ion group to work on extended ion chains — scaling linear ⁴⁰Ca⁺ registers and studying the motional modes behind entangling gates.',
+  },
+  {
+    when: '2023 – 2026',
+    role: 'Undergraduate Researcher — Caretta Lab',
+    org: 'Brown · Atomic Scale Quantum Materials Lab',
+    text: 'Measured ferroelectric switching in PZT thin films at the atomic scale. Work formed my senior thesis in Electrical Engineering.',
+  },
+  {
+    when: 'Summer 2024',
+    role: 'Research Intern — CMS Group',
+    org: 'CERN · Geneva, Switzerland',
+    text: 'Built unsupervised ML models for anomaly detection in LHC detector data, searching for signatures of physics beyond the standard model.',
+  },
+  {
+    when: '2023 – 2024',
+    role: 'Research Software Contributor — CEMeNT',
+    org: 'Center for Exascale Monte-Carlo Neutron Transport',
+    text: 'Contributed to MC/DC, an open-source Monte-Carlo neutron-transport code published in the Journal of Open Source Software.',
+  },
+];
+
+const honors = [
+  { what: '1st place — MIT iQuHACK', when: '2026' },
+  { what: 'MC/DC — co-author, JOSS', when: '2024' },
+  { what: 'Brown Political Review — contributor', when: '2023–24' },
+];
+---
+<Base title="Experience & CV" current="experience" description="Where Rohan Pankaj has worked: ETH Zürich, Brown, CERN and CEMeNT.">
+  <section class="wrap" style="padding-top:72px; padding-bottom:30px;">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow">Experience &amp; CV</div>
+        <h1 class="page-title" style="margin:0; max-width:16ch;">A short tour of where I've worked.</h1>
+      </div>
+      <a class="cv" href="mailto:rohan@rohanpankaj.com?subject=CV%20request">Request full CV →</a>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:6px; padding-bottom:20px;">
+    <h2 class="sec-label rule" style="margin-bottom:4px;">§ Research &amp; work</h2>
+    {jobs.map((j) => (
+      <div class="job">
+        <div class="when">{j.when}</div>
+        <div>
+          <h3 class="role">{j.role}</h3>
+          <div class:list={['org', { hot: j.hot }]}>{j.org}</div>
+          <p>{j.text}</p>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap" style="padding-top:24px; padding-bottom:10px;">
+    <div class="two stack-sm">
+      <div>
+        <h2 class="sec-label rule" style="margin-bottom:14px;">§ Education</h2>
+        <div style="padding:12px 0;">
+          <div class="school">Brown University</div>
+          <div class="degrees">Sc.B. Electrical Engineering<br />A.B. International &amp; Public Affairs</div>
+          <div class="class-of">Class of 2026 · Providence, RI</div>
+        </div>
+      </div>
+      <div>
+        <h2 class="sec-label rule" style="margin-bottom:14px;">§ Honors &amp; output</h2>
+        <ul class="honors">
+          {honors.map((h) => (
+            <li><span>{h.what}</span><span class="yr">{h.when}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+  .cv { font-family: var(--mono); font-size: 12px; color: var(--ink); text-decoration: none; border: 1px solid var(--line2); padding: 10px 18px; border-radius: 999px; white-space: nowrap; }
+  .cv:hover { border-color: var(--ink); }
+  .rule { border-bottom: 1px solid var(--ink); padding-bottom: 12px; }
+  .job { display: grid; grid-template-columns: 140px 1fr; gap: 8px 28px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .when { font-family: var(--mono); font-size: 12px; color: var(--muted2); letter-spacing: 0.04em; }
+  .role { font-family: var(--serif); font-size: 23px; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+  .org { font-family: var(--mono); font-size: 11.5px; color: var(--muted2); margin: 4px 0 10px; }
+  .org.hot { color: var(--accent); }
+  .job p { font-size: 14.5px; line-height: 1.65; color: var(--muted); margin: 0; max-width: 64ch; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .school { font-family: var(--serif); font-size: 21px; font-weight: 600; }
+  .degrees { font-size: 14px; color: var(--muted); line-height: 1.6; margin-top: 6px; }
+  .class-of { font-family: var(--mono); font-size: 11px; color: var(--muted2); margin-top: 6px; }
+  .honors { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .honors li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #ede8de; font-size: 14px; }
+  .yr { font-family: var(--mono); font-size: 11px; color: var(--muted2); white-space: nowrap; }
+  @media (max-width: 760px) {
+    .job { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
