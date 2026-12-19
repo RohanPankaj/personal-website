@@ -10,18 +10,33 @@ npm run dev      # http://localhost:4321
 npm run build    # static site in dist/
 ```
 
-## Where things live
+## Editing the text
+
+Most of the words on the site live in plain files in `src/content/`, so you can change them without touching any layout code:
+
+| Page | File | What's in it |
+| --- | --- | --- |
+| About | `src/content/about.md` | Headline, photo caption, "Beyond the lab" cards, and the bio paragraphs below the `---` line |
+| Home | `src/content/home.md` | The "Currently" strip |
+| Research | `src/content/research.md` | Page title, intro, and one entry per research card |
+| Experience | `src/content/experience.md` | Jobs, education, honors |
+| Writing | `src/data/writing.ts` | Every piece of writing (Home's "Selected writing" reads it too) |
+
+Tips:
+
+- In `about.md`, wrap a phrase in `**double asterisks**` to show it in red, like the design.
+- In the `.md` files, keep the indentation and the `- ` at the start of list items. If a line contains a colon followed by a space, put the whole value in quotes.
+- To add a research card or job, copy an existing block and edit it. The first research entry gets the highlighted pink card.
+- Run `npm run dev` to preview changes at http://localhost:4321 before pushing.
+
+## Where the code lives
 
 | What | File |
 | --- | --- |
 | Header, footer, fonts, page `<head>` | `src/layouts/Base.astro` |
 | Colours and shared styles | `src/styles/global.css` |
-| Home (typed intro + ion-chain animation) | `src/pages/index.astro` |
-| About, Research, Projects, Experience | `src/pages/*.astro` |
-| Writing list and categories | `src/data/writing.ts` (the Writing page and Home both read it) |
+| Page layouts | `src/pages/*.astro` |
 | Photos | `src/assets/` (resized and converted to WebP at build time) |
-
-To add a piece of writing, add an entry to `src/data/writing.ts`. Give it a `url` once it's published; without one it shows as "Coming soon". Set `homeRank` to feature it on the Home page.
 
 ## Deploying
 

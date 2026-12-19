@@ -2,21 +2,19 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import lab from '../assets/lab.jpg';
+import { Content, frontmatter as about } from '../content/about.md';
 ---
 <Base title="About" current="about" description="Rohan Pankaj: an experimentalist who likes the messy, physical end of quantum.">
   <section class="wrap" style="padding-top:72px; padding-bottom:20px;">
     <div class="eyebrow">About</div>
     <div class="about-grid stack-sm">
       <div>
-        <h1 class="about-title">An experimentalist who likes the messy, physical end of quantum.</h1>
-        <p>I'm a recent Brown graduate with degrees in <span class="hl">International &amp; Public Affairs</span> and <span class="hl">Electrical Engineering</span>. That pairing isn't an accident: I'm convinced the most interesting problems in quantum technology live exactly where the physics meets the policy — who builds it, who can use it, and what it does to the world.</p>
-        <p>On the physics side, I'm an experimentalist at heart. I've spent the last few years measuring ferroelectric devices at the atomic scale at Brown's Atomic Scale Quantum Materials Lab, hunting for anomalous signals in detector data at CERN, and writing open-source tools for neutron transport. This fall I'm joining the <span class="hl">Trapped Ion Quantum Information (TIQI) group at ETH&nbsp;Zürich</span>, where I'll work on extended ion chains — scaling trapped-ion systems toward the qubit counts useful computation demands.</p>
-        <p>I'm applying to physics PhD programs for next year, with the goal of building quantum hardware that actually leaves the lab.</p>
-        <p>When I step away from the optics table, I cook (ambitiously, occasionally successfully), travel whenever I can, and make furniture and odd objects in the woodshop. I think being good at building things with your hands and being good at experiment are the same skill in different clothes.</p>
+        <h1 class="about-title">{about.headline}</h1>
+        <div class="bio"><Content /></div>
       </div>
       <figure class="about-photo">
         <Image src={lab} alt="Rohan in the lab, giving a thumbs-up" widths={[400, 700, 1000]} sizes="(max-width: 760px) 100vw, 380px" />
-        <figcaption>In the Atomic Scale Quantum Materials Lab, Brown.</figcaption>
+        <figcaption>{about.photoCaption}</figcaption>
       </figure>
     </div>
   </section>
@@ -26,18 +24,12 @@ import lab from '../assets/lab.jpg';
       <h2 class="sec-label">§ Beyond the lab</h2>
     </div>
     <div class="beyond stack-sm">
-      <div>
-        <h3>Cooking</h3>
-        <p>Recipes are just experimental protocols with better-smelling failure modes. I cook constantly and treat the kitchen like a second lab bench.</p>
-      </div>
-      <div>
-        <h3>Travel</h3>
-        <p>Moving to Zürich is the latest chapter. I like landing somewhere new and figuring out how it works from the ground up.</p>
-      </div>
-      <div>
-        <h3>Woodworking</h3>
-        <p>Furniture and small objects. The tolerances are looser than a vacuum chamber, but the satisfaction of a clean joint is identical.</p>
-      </div>
+      {about.interests.map((i: { title: string; text: string }) => (
+        <div>
+          <h3>{i.title}</h3>
+          <p>{i.text}</p>
+        </div>
+      ))}
     </div>
   </section>
 </Base>
@@ -45,9 +37,11 @@ import lab from '../assets/lab.jpg';
 <style>
   .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: start; }
   .about-title { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 28px; }
-  .about-grid p { font-size: 16px; line-height: 1.75; color: var(--ink2); margin: 0 0 18px; }
-  .about-grid p:last-child { margin-bottom: 0; }
-  .hl { color: var(--accent); }
+  .bio :global(p) { font-size: 16px; line-height: 1.75; color: var(--ink2); margin: 0 0 18px; }
+  .bio :global(p:last-child) { margin-bottom: 0; }
+  /* **bold** in about.md shows as a red highlight, as in the design */
+  .bio :global(strong) { font-weight: inherit; color: var(--accent); }
+  .bio :global(a) { color: var(--accent); }
   .about-photo { position: sticky; top: 96px; margin: 0; }
   .about-photo img { width: 100%; height: auto; border-radius: 14px; object-fit: cover; object-position: 0% 50%; aspect-ratio: 4 / 5; box-shadow: 0 14px 40px rgba(27, 25, 22, 0.16); display: block; }
   .about-photo figcaption { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--muted2); margin-top: 10px; }
