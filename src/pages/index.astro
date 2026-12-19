@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import { url } from '../lib/url';
 import portrait from '../assets/portrait-face.jpg';
 import { homeWriting } from '../data/writing';
+import { frontmatter as home } from '../content/home.md';
 ---
 <Base current="home">
   <!-- HERO -->
@@ -34,11 +35,12 @@ import { homeWriting } from '../data/writing';
   <section class="strip">
     <div class="strip-inner wrap">
       <span class="now"><span class="now-dot"></span>Currently</span>
-      <span>Researching ferroelectrics at Brown's Atomic Scale Quantum Materials Lab</span>
-      <span class="sep" aria-hidden="true">·</span>
-      <span>Incoming, TIQI @ ETH&nbsp;Zürich</span>
-      <span class="sep" aria-hidden="true">·</span>
-      <span>Applying to physics PhD programs</span>
+      {home.currently.map((item: string, i: number) => (
+        <Fragment>
+          {i > 0 && <span class="sep" aria-hidden="true">·</span>}
+          <span>{item}</span>
+        </Fragment>
+      ))}
     </div>
   </section>
 
