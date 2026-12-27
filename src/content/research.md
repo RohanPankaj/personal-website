@@ -4,7 +4,8 @@
 # and a blank line starts a new paragraph.
 # tags: plain labels. links: label + url, shown as red pills.
 
-title: From atoms and detectors to a future in trapped ions.
+# Big headline under "Research". Leave empty ("") to hide it.
+title: ""
 intro: >-
   My research interests are in light-matter interactions and their application
   toward understanding and controlling quantum information. As part of this work I am
