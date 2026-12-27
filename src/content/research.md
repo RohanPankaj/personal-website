@@ -54,7 +54,7 @@ entries:
   - when: May 2023 – Feb 2024
     where: Oregon State · CEMeNT
     title: MC/DC — Monte-Carlo Neutron Transport
-    Lab Name: School of Nuclear Science and Engineering, Oregon State University
+    Lab Name: Center for Exascale Monte Carlo Neutron Transport (CEMeNT)
     PI: Camille Palmer
     text: >-
       I developed a tool to visualize moving 3D geometries in MC/DC, a
@@ -64,5 +64,7 @@ entries:
     links:
       - label: JOSS paper
         url: https://doi.org/10.21105/joss.06415
+      - label: CEMeNT profile
+        url: https://cement-psaap.github.io/previous/rohan_pankaj/
     tags: [Numerical methods, Open source]
 ---
