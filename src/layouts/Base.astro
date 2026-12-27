@@ -5,7 +5,7 @@ import { url } from '../lib/url';
 interface Props {
   title?: string;
   description?: string;
-  current?: 'home' | 'about' | 'research' | 'projects' | 'experience' | 'writing';
+  current?: 'home' | 'about' | 'research' | 'projects' | 'writing';
   footerGap?: number;
 }
 
@@ -24,7 +24,6 @@ const links = [
   { id: 'about', label: 'About', href: url('/about/') },
   { id: 'research', label: 'Research', href: url('/research/') },
   { id: 'projects', label: 'Projects', href: url('/projects/') },
-  { id: 'experience', label: 'Experience', href: url('/experience/') },
   { id: 'writing', label: 'Writing', href: url('/writing/') },
 ] as const;
 ---
