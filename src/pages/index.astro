@@ -3,8 +3,10 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/url';
 import portrait from '../assets/portrait-face.jpg';
-import { homeWriting } from '../data/writing';
+import { getHomeWriting } from '../data/writing';
 import { frontmatter as home } from '../content/home.md';
+
+const homeWriting = await getHomeWriting();
 ---
 <Base current="home">
   <!-- HERO -->
@@ -55,12 +57,12 @@ import { frontmatter as home } from '../content/home.md';
     {homeWriting.map((p) => (
       <a
         class="w-row"
-        href={p.url ?? url('/writing/')}
-        target={p.url ? '_blank' : undefined}
-        rel={p.url ? 'noopener' : undefined}
+        href={p.href ?? url('/writing/')}
+        target={p.kind === 'external' ? '_blank' : undefined}
+        rel={p.kind === 'external' ? 'noopener' : undefined}
       >
         <div style="min-width:0;">
-          <span class="w-kicker">{p.homeKicker ?? `${p.venueLong} ↗`}</span>
+          <span class="w-kicker">{p.homeLabel}</span>
           <span class="w-title">{p.title}</span>
         </div>
         <span class="w-date">{p.date}</span>

@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { writing, categories, type Category } from '../data/writing';
+import { getWriting } from '../data/writing';
+import { categories, type Category } from '../lib/writing-fields';
 
+const writing = await getWriting();
 const cats = Object.keys(categories) as Category[];
 const count = (c: Category) => writing.filter((p) => p.category === c).length;
 ---
@@ -28,16 +30,16 @@ const count = (c: Category) => writing.filter((p) => p.category === c).length;
             <div class="tag">{categories[p.category].tag}</div>
             <div>
               <h3>{p.title}</h3>
-              <p set:html={p.summary} />
+              {p.summary && <p set:html={p.summary} />}
             </div>
             <div class="meta">
-              {p.date}<br />
-              {p.url ? <span class="readlink">{p.venue ?? 'Read'} ↗</span> : <span class="soon">Coming soon</span>}
+              {p.date && <Fragment>{p.date}<br /></Fragment>}
+              <span class={p.href ? 'readlink' : 'soon'}>{p.linkLabel}</span>
             </div>
           </Fragment>
         );
-        return p.url
-          ? <a class={`row ${p.category}`} href={p.url} target="_blank" rel="noopener">{inner}</a>
+        return p.href
+          ? <a class={`row ${p.category}`} href={p.href} target={p.kind === 'external' ? '_blank' : undefined} rel={p.kind === 'external' ? 'noopener' : undefined}>{inner}</a>
           : <article class={`row ${p.category}`}>{inner}</article>;
       })}
       {cats.filter((c) => count(c) === 0).map((c) => (

@@ -1,65 +1,57 @@
-// The Writing page and the Home page's "Selected writing" both read from here.
-// To add a piece: add an entry. Leave `url` out while it's "coming soon".
-
-export type Category = 'pol' | 'exp' | 'tho';
-
-export const categories: Record<Category, { label: string; tab: string; tag: string; color: string; wash: string }> = {
-  pol: { label: 'Science & tech policy', tab: 'Policy', tag: 'Policy', color: '#C13B2F', wash: '#FAEEEA' },
-  exp: { label: 'Explainers', tab: 'Explainers', tag: 'Explainer', color: '#24457F', wash: '#E9EEF7' },
-  tho: { label: 'Random thoughts', tab: 'Random thoughts', tag: 'Thought', color: '#6E5310', wash: '#F4EEDD' },
-};
+// Turns the files in src/content/writing/ into the lists on the Writing and Home pages.
+// To add a piece, add a .md file there. See src/content/writing/README.md.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
+import { categories, type Category } from '../lib/writing-fields';
 
 export interface Piece {
+  entry: CollectionEntry<'writing'>;
   title: string;
   category: Category;
-  date: string; // as shown, e.g. "Jan 2024" or "2025"
-  summary: string; // HTML allowed
-  url?: string;
-  venue?: string; // short venue label for the link, e.g. "BPR"
-  venueLong?: string; // e.g. "Brown Political Review"
-  homeKicker?: string; // label on the Home page list
-  homeRank?: number; // show on the Home page, in this order (1 = top)
+  date: string;
+  summary: string; // HTML
+  description: string; // the summary as plain text
+  kind: 'page' | 'external' | 'soon'; // text on this site, a link elsewhere, or neither yet
+  href?: string;
+  linkLabel: string; // on the Writing page
+  homeLabel: string; // above the title on the Home page
+  homeRank?: number;
 }
 
-export const writing: Piece[] = [
-  {
-    title: 'What Policymakers Should Know About Quantum',
-    category: 'pol',
-    date: '2025',
-    summary: 'Cutting through the hype cycle: where government funding genuinely moves the needle, and why over-promising hurts the field.',
-    homeKicker: 'Essay · Science policy',
-    homeRank: 2,
-  },
-  {
-    title: 'What Is Quantum Computing, Really?',
-    category: 'exp',
-    date: '2025',
-    summary: 'A jargon-light walk through what a qubit actually is, and what quantum computers will <em>not</em> do.',
-    homeKicker: 'Essay · Quantum computing',
-    homeRank: 1,
-  },
-  {
-    title: 'Energizing Regulation',
-    category: 'pol',
-    date: 'Jan 2024',
-    summary: 'On the regulatory bottlenecks standing between the United States and a faster clean-energy transition.',
-    url: 'https://brownpoliticalreview.org/2024/01/energizing-regulation/',
-    venue: 'BPR',
-    venueLong: 'Brown Political Review',
-    homeRank: 3,
-  },
-  {
-    title: 'The Quantum Bombe',
-    category: 'pol',
-    date: 'Oct 2023',
-    summary: 'What the race to break encryption with quantum computers means for security, privacy, and the long shadow of Bletchley Park.',
-    url: 'https://brownpoliticalreview.org/2023/10/the-quantum-bombe/',
-    venue: 'BPR',
-    venueLong: 'Brown Political Review',
-    homeRank: 4,
-  },
-];
+const EMPHASIS = /\*(\S(?:[^*]*\S)?)\*/g;
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-export const homeWriting = writing
-  .filter((p) => p.homeRank !== undefined)
-  .sort((a, b) => (a.homeRank ?? 0) - (b.homeRank ?? 0));
+function toPiece(entry: CollectionEntry<'writing'>): Piece {
+  const { title, category, date, summary = '', link, publication, publication_short, home, home_label } = entry.data;
+  const kind = link ? 'external' : entry.body ? 'page' : 'soon';
+  const label = categories[category].tag;
+  const site = link && /^http/i.test(link) ? new URL(link).hostname.replace(/^www\./, '') : undefined;
+  return {
+    entry,
+    title,
+    category,
+    date: date.shown,
+    summary: esc(summary).replace(EMPHASIS, '<em>$1</em>'),
+    description: summary.replace(EMPHASIS, '$1'),
+    kind,
+    href: link ? (link.startsWith('/') ? url(link) : link) : kind === 'page' ? url(`/writing/${entry.id}/`) : undefined,
+    linkLabel: kind === 'external' ? `${publication_short ?? publication ?? site ?? 'Read'} ↗` : kind === 'page' ? 'Read →' : 'Coming soon',
+    homeLabel: home_label ?? (kind === 'external' ? `${publication ?? site ?? label} ↗` : label),
+    homeRank: home,
+  };
+}
+
+/** Every piece, newest first. */
+export async function getWriting(): Promise<Piece[]> {
+  const entries = await getCollection('writing');
+  const newestFirst = (a: CollectionEntry<'writing'>, b: CollectionEntry<'writing'>) =>
+    a.data.date.sort === b.data.date.sort ? a.id.localeCompare(b.id) : a.data.date.sort < b.data.date.sort ? 1 : -1;
+  return entries.sort(newestFirst).map(toPiece);
+}
+
+/** The pieces with a `home` number, in that order. */
+export async function getHomeWriting(): Promise<Piece[]> {
+  return (await getWriting())
+    .filter((p) => p.homeRank !== undefined)
+    .sort((a, b) => a.homeRank! - b.homeRank!);
+}
