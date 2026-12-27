@@ -19,7 +19,6 @@ Most of the words on the site live in plain files in `src/content/`, so you can 
 | About | `src/content/about.md` | Headline, photo caption, "Beyond the lab" cards, and the bio paragraphs below the `---` line |
 | Home | `src/content/home.md` | The "Currently" strip |
 | Research | `src/content/research.md` | Page title, intro, and one entry per research card |
-| Experience | `src/content/experience.md` | Jobs, education, honors |
 | Writing | `src/content/writing/` | One `.md` file per piece, or per link to a piece published elsewhere. [How to add one](src/content/writing/README.md) |
 
 Tips:
