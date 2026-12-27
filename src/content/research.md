@@ -4,40 +4,36 @@
 
 title: From atoms and detectors to a future in trapped ions.
 intro: >-
-  My research has circled one question from several directions: how do we
-  measure and control quantum systems precisely enough to make them useful? The
-  thread runs from condensed-matter devices to particle detectors, and now to
-  trapped-ion quantum computing.
-
+  My research interest are in light-matter interactions and their application 
+  toward understanding and controlling quantum information. As part of this work I am 
+  also intersted in device level engineering and tackling issues around the scalability 
+  of quantum and optical systems. 
 entries:
   - when: July 2026 – present
     where: ETH Zürich · TIQI Group
-    title: Polarization Control for Trapped Ions
+    title: Trapped Ion Quantum Computing
+    Lab Name: Trapped Ion Quantum Information Group
+    PI: Jonathan Home
     text: >-
-      In Prof. Jonathan Home's Trapped Ion Quantum Information group, I created
-      an automated system to individually optimize laser polarization onto 10
-      addressed calcium ions. That meant designing a 32-channel current
-      amplifier to drive electronic polarization control, simulating it in
-      LTspice, bench-testing it under varying loads, and laying out the PCB. I've
-      also developed calibration software for low-finesse optical cavities and
-      simulated the electric fields of a segmented Paul trap in COMSOL.
+      Currently, I work on an experiment studying the use of ion chains for application in quantum
+      metrology, error correction and information processing. We are currently working to achive simultaneous inidivudal
+      addressing accross ten ions in our chain. Once complete, this will enable us to
+      individually set the coupling of each ions' internal state to the chain's shared motional modes,
+      opening new avenues to study schemes in metrology, error correction, and information.
+
+      Within our upgrade, I have particularly focsed on automatically calibrating the polarization of the addressing beam for each ion. 
     tags: [Trapped ions, Electronics, Polarization control]
 
   - when: Sept 2024 – May 2026 · Honors thesis
     where: Brown · Atomic Scale Quantum Materials Lab
-    title: Probabilistic Polarization in Ferroelectric PZT Thin Films
+    title: CMOS Compatable Ferroelectric Random Number Generation
+    Lab Name: Atomic Scale Quantum Materials Lab
+    PI: Lucas Caretta
     text: >-
-      In Prof. Lucas Caretta's lab, I led an independent project on stochastic
-      polarization switching in thin-film SRO/PZT/YBCO ferroelectric capacitors,
-      aimed at true random number generation. I characterized devices with
-      low-noise charge transport measurements, PFM/AFM and XRD to guide the
-      fabrication recipe. The work became my honors thesis. I also co-developed
-      PIEC, an open-source Python package for modular lab automation that about
-      four research groups now use.
+      In my honors thesis, I studied how engineered surface defects at the interface of YBCO and PZT could be used to exagerage stochasticity in ferroelectric switching to a measurable level. The goal of this work was to create a CMOS compatable true random number generator. You can read my thesis here! [url: https://github.com/RohanPankaj/Brown-University-Honors-Thesis] 
     links:
       - label: Thesis (PDF)
-        url: /docs/thesis.pdf
-      - label: PIEC on GitHub
+        url: (https://github.com/RohanPankaj/Brown-University-Honors-Thesis)
         url: https://github.com/TransluSci/piec
     tags: [Ferroelectrics, PZT thin films]
 
@@ -45,8 +41,7 @@ entries:
     where: CERN · Brown CMS Group
     title: Anomaly Detection in LHC Detector Data
     text: >-
-      With Prof. Greg Landsberg's group, I built unsupervised autoencoder and
-      variational autoencoder models to search for physics beyond the Standard
+    I built unsupervised autoencoder and variational autoencoder models to search for physics beyond the Standard
       Model.
     tags: [Particle physics, Unsupervised ML]
 
