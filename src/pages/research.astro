@@ -8,11 +8,23 @@ interface Entry {
   where: string;
   title: string;
   text: string;
+  'Lab Name'?: string;
+  PI?: string;
   tags?: string[];
   links?: { label: string; url: string }[];
 }
 const entries = research.entries as Entry[];
 const href = (u: string) => (u.startsWith('/') ? url(u) : u);
+
+// Plain text with [words](https://link) links; blank lines split paragraphs.
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const paragraphs = (t: string) =>
+  t.split(/\n+/).map((p) =>
+    esc(p.trim()).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g, (_m, label, u) => {
+      const ext = !u.startsWith('/');
+      return `<a href="${ext ? u : href(u)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
+    })
+  );
 ---
 <Base title="Research" current="research" description="From atoms and detectors to a future in trapped ions: Rohan Pankaj's research.">
   <section class="wrap" style="padding-top:72px; padding-bottom:28px;">
@@ -26,7 +38,10 @@ const href = (u: string) => (u.startsWith('/') ? url(u) : u);
       <article class:list={['card', { featured: i === 0 }]} style={i === entries.length - 1 ? 'margin-bottom:0;' : undefined}>
         <div class="card-meta"><div class="when">{e.when}</div><div class="where">{e.where}</div></div>
         <h2>{e.title}</h2>
-        <p class="body">{e.text}</p>
+        {(e['Lab Name'] || e.PI) && (
+          <div class="lab">{[e['Lab Name'], e.PI && `PI: ${e.PI}`].filter(Boolean).join(' · ')}</div>
+        )}
+        {paragraphs(e.text).map((p) => <p class="body" set:html={p} />)}
         <div class="pills">
           {(e.links ?? []).map((l) => (
             <a class="pill hot" href={href(l.url)} target={l.url.startsWith('/') ? undefined : '_blank'} rel={l.url.startsWith('/') ? undefined : 'noopener'}>{l.label} ↗</a>
@@ -37,3 +52,9 @@ const href = (u: string) => (u.startsWith('/') ? url(u) : u);
     ))}
   </section>
 </Base>
+
+<style>
+  .lab { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin: -4px 0 14px; letter-spacing: 0.02em; }
+  .featured .lab { color: var(--accent); }
+  .body :global(a) { color: var(--accent); text-underline-offset: 3px; }
+</style>
