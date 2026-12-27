@@ -31,7 +31,8 @@ import { frontmatter as home } from '../content/home.md';
     </div>
   </section>
 
-  <!-- CURRENTLY STRIP -->
+  <!-- CURRENTLY STRIP (hidden when the list in content/home.md is empty) -->
+  {home.currently?.length > 0 && (
   <section class="strip">
     <div class="strip-inner wrap">
       <span class="now"><span class="now-dot"></span>Currently</span>
@@ -43,6 +44,7 @@ import { frontmatter as home } from '../content/home.md';
       ))}
     </div>
   </section>
+  )}
 
   <!-- WRITING -->
   <section class="wrap" style="padding-top:64px; padding-bottom:10px;">
