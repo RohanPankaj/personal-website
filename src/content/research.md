@@ -22,8 +22,7 @@ entries:
       Currently, I work on an experiment studying the use of ion chains for application in quantum
       metrology, error correction and information processing. We are currently working to achieve simultaneous individual
       addressing across ten ions in our chain. Once complete, this will enable us to
-      individually set the coupling of each ion's internal state to the chain's shared motional modes,
-      opening new avenues to study schemes in metrology, error correction, and information.
+      individually set the coupling of each ion's internal state to the chain's shared motional modes.
 
       Within our upgrade, I have particularly focused on automatically calibrating the polarization of the addressing beam for each ion.
     tags: [Trapped ions, Electronics, Polarization control]
