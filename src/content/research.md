@@ -37,8 +37,6 @@ entries:
     links:
       - label: Thesis
         url: https://github.com/RohanPankaj/Brown-University-Honors-Thesis
-      - label: PIEC on GitHub
-        url: https://github.com/TransluSci/piec
     tags: [Ferroelectrics, PZT thin films]
 
   - when: Summer 2024
