@@ -4,7 +4,8 @@
 # and a blank line starts a new paragraph.
 # tags: plain labels. links: label + url, shown as red pills.
 
-title: From atoms and detectors to a future in trapped ions.
+# Big headline under "Research". Leave empty ("") to hide it.
+title: ""
 intro: >-
   My research interests are in light-matter interactions and their application
   toward understanding and controlling quantum information. As part of this work I am
@@ -21,8 +22,7 @@ entries:
       Currently, I work on an experiment studying the use of ion chains for application in quantum
       metrology, error correction and information processing. We are currently working to achieve simultaneous individual
       addressing across ten ions in our chain. Once complete, this will enable us to
-      individually set the coupling of each ion's internal state to the chain's shared motional modes,
-      opening new avenues to study schemes in metrology, error correction, and information.
+      individually set the coupling of each ion's internal state to the chain's shared motional modes.
 
       Within our upgrade, I have particularly focused on automatically calibrating the polarization of the addressing beam for each ion.
     tags: [Trapped ions, Electronics, Polarization control]
@@ -37,8 +37,6 @@ entries:
     links:
       - label: Thesis
         url: https://github.com/RohanPankaj/Brown-University-Honors-Thesis
-      - label: PIEC on GitHub
-        url: https://github.com/TransluSci/piec
     tags: [Ferroelectrics, PZT thin films]
 
   - when: Summer 2024
