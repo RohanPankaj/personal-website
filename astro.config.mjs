@@ -7,4 +7,5 @@ export default defineConfig({
   site: process.env.SITE || 'https://rohanpankaj.com',
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'ignore',
+  markdown: { shikiConfig: { theme: 'github-light' } },
 });

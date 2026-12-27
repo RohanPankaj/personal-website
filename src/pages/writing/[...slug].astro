@@ -1,0 +1,70 @@
+---
+// One page per file in src/content/writing/ that has text of its own.
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getWriting, type Piece } from '../../data/writing';
+import { categories } from '../../lib/writing-fields';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  return (await getWriting())
+    .filter((p) => p.kind === 'page')
+    .map((piece) => ({ params: { slug: piece.entry.id }, props: { piece } }));
+}
+
+const { piece } = Astro.props as { piece: Piece };
+const { Content } = await render(piece.entry);
+---
+<Base title={piece.title} current="writing" footerGap={70} description={piece.description || undefined}>
+  <article class={`wrap post ${piece.category}`}>
+    <a class="back" href={url('/writing/')}>← All writing</a>
+    <header>
+      <div class="kicker"><span class="tag">{categories[piece.category].tag}</span>{piece.date && <span>{piece.date}</span>}</div>
+      <h1 class="page-title">{piece.title}</h1>
+      {piece.summary && <p class="lede" set:html={piece.summary} />}
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  .pol { --cat: #C13B2F; }
+  .exp { --cat: #24457F; }
+  .tho { --cat: #6E5310; }
+
+  .post { padding-top: 56px; }
+  .post > * { max-width: 700px; margin-left: auto; margin-right: auto; }
+  .back { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; color: var(--muted); text-decoration: none; margin-bottom: 40px; }
+  .back:hover { color: var(--accent); }
+  header { border-bottom: 1px solid var(--ink); padding-bottom: 28px; margin-bottom: 34px; }
+  .kicker { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 18px; }
+  .tag { display: inline-flex; align-items: center; gap: 7px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cat); }
+  .tag::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--cat); }
+  .page-title { overflow-wrap: break-word; }
+
+  /* The rendered Markdown. */
+  .prose { font-family: var(--serif); font-size: 19px; line-height: 1.68; color: var(--ink2); overflow-wrap: break-word; }
+  .prose :global(> :first-child) { margin-top: 0; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 1.15em; }
+  .prose :global(li) { margin-bottom: 0.4em; }
+  .prose :global(:is(h1, h2, h3, h4)) { color: var(--ink); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; margin: 1.7em 0 0.6em; }
+  .prose :global(:is(h1, h2)) { font-size: 29px; }
+  .prose :global(h3) { font-size: 23px; }
+  .prose :global(h4) { font-size: 19px; }
+  .prose :global(a) { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .prose :global(blockquote) { margin: 1.5em 0; padding-left: 22px; border-left: 2px solid var(--cat); font-style: italic; }
+  .prose :global(img) { display: block; height: auto; margin: 1.8em auto; border-radius: 10px; }
+  .prose :global(hr) { border: 0; border-top: 1px solid var(--line2); margin: 2.4em 0; }
+  .prose :global(code) { font-family: var(--mono); font-size: 0.8em; background: var(--band); padding: 2px 5px; border-radius: 4px; }
+  .prose :global(pre) { font-size: 16.5px; line-height: 1.6; padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; margin: 1.6em 0; }
+  .prose :global(pre code) { background: none; padding: 0; }
+  .prose :global(table) { display: block; overflow-x: auto; border-collapse: collapse; font-size: 16px; margin: 1.6em 0; }
+  .prose :global(:is(th, td)) { text-align: left; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); }
+  .prose :global(.footnotes) { font-size: 15.5px; border-top: 1px solid var(--line2); margin-top: 2.6em; padding-top: 1.4em; }
+  .prose :global(.sr-only) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 760px) {
+    .post { padding-top: 36px; }
+    .prose { font-size: 18px; }
+  }
+</style>

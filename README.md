@@ -20,7 +20,7 @@ Most of the words on the site live in plain files in `src/content/`, so you can 
 | Home | `src/content/home.md` | The "Currently" strip |
 | Research | `src/content/research.md` | Page title, intro, and one entry per research card |
 | Experience | `src/content/experience.md` | Jobs, education, honors |
-| Writing | `src/data/writing.ts` | Every piece of writing (Home's "Selected writing" reads it too) |
+| Writing | `src/content/writing/` | One `.md` file per piece, or per link to a piece published elsewhere. [How to add one](src/content/writing/README.md) |
 
 Tips:
 
