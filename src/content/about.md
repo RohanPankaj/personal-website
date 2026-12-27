@@ -2,7 +2,6 @@
 # About page. Edit the text below and push to main to update the site.
 # In the paragraphs, **double asterisks** turn a phrase red instead of bold.
 
-headline: An experimentalist who likes the messy, physical end of quantum.
 photoCaption: In the Atomic Scale Quantum Materials Lab, Brown.
 
 # "Beyond the lab" cards. Add, remove or reorder freely.

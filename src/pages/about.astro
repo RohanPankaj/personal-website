@@ -4,12 +4,11 @@ import Base from '../layouts/Base.astro';
 import lab from '../assets/lab.jpg';
 import { Content, frontmatter as about } from '../content/about.md';
 ---
-<Base title="About" current="about" description="Rohan Pankaj: an experimentalist who likes the messy, physical end of quantum.">
+<Base title="About" current="about" description="About Rohan Pankaj: research in AMO-based quantum technologies, and science and tech policy.">
   <section class="wrap" style="padding-top:72px; padding-bottom:20px;">
-    <div class="eyebrow">About</div>
     <div class="about-grid stack-sm">
       <div>
-        <h1 class="about-title">{about.headline}</h1>
+        <h1 class="page-title" style="margin-bottom:28px;">About</h1>
         <div class="bio"><Content /></div>
       </div>
       <figure class="about-photo">
@@ -36,7 +35,6 @@ import { Content, frontmatter as about } from '../content/about.md';
 
 <style>
   .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: start; }
-  .about-title { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 28px; }
   .bio :global(p) { font-size: 16px; line-height: 1.75; color: var(--ink2); margin: 0 0 18px; }
   .bio :global(p:last-child) { margin-bottom: 0; }
   /* **bold** in about.md shows as a red highlight, as in the design */
