@@ -29,7 +29,7 @@ title: The Quantum Bombe
 category: policy
 date: Oct 2023
 summary: One or two sentences for the list.
-link: https://brownpoliticalreview.org/2023/10/the-quantum-bombe/
+link: https://www.brownpoliticalreview.org/world/article/the-quantum-bombe
 publication: Brown Political Review
 publication_short: BPR
 ---
