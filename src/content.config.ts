@@ -13,7 +13,7 @@ const writing = defineCollection({
     category: text.transform((v, ctx) => {
       const category = parseCategory(v);
       if (category) return category;
-      ctx.addIssue({ code: 'custom', message: `"${v}" isn't a category. Use policy, explainer or thought.` });
+      ctx.addIssue({ code: 'custom', message: `"${v}" isn't a category. Use policy, explainer, tutorial or thought.` });
       return z.NEVER;
     }),
     date: text.transform((v, ctx) => {
