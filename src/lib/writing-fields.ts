@@ -1,11 +1,12 @@
 // The categories, and how the settings in each writing file are read.
 
-export type Category = 'pol' | 'exp' | 'tho';
+export type Category = 'pol' | 'exp' | 'tut' | 'tho';
 
-export const categories: Record<Category, { label: string; tab: string; tag: string }> = {
-  pol: { label: 'Science & tech policy', tab: 'Policy', tag: 'Policy' },
-  exp: { label: 'Explainers', tab: 'Explainers', tag: 'Explainer' },
-  tho: { label: 'Random thoughts', tab: 'Random thoughts', tag: 'Thought' },
+export const categories: Record<Category, { label: string; tab: string; tag: string; empty: string }> = {
+  pol: { label: 'Science & tech policy', tab: 'Policy', tag: 'Policy', empty: 'Essays on science and policy will show up here.' },
+  exp: { label: 'Explainers', tab: 'Explainers', tag: 'Explainer', empty: 'Short pieces on how things work will show up here.' },
+  tut: { label: 'Tutorials', tab: 'Tutorials', tag: 'Tutorial', empty: 'Step-by-step guides will show up here.' },
+  tho: { label: 'Random thoughts', tab: 'Random thoughts', tag: 'Thought', empty: 'Short, looser notes will show up here.' },
 };
 
 // Accepts any of the names above, in any case. No category means a random thought.

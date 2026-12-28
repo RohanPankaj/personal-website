@@ -7,10 +7,10 @@ const writing = await getWriting();
 const cats = Object.keys(categories) as Category[];
 const count = (c: Category) => writing.filter((p) => p.category === c).length;
 ---
-<Base title="Writing" current="writing" footerGap={50} description="Policy, explainers, and some stray thoughts by Rohan Pankaj.">
+<Base title="Writing" current="writing" footerGap={50} description="Policy, explainers, tutorials, and some stray thoughts by Rohan Pankaj.">
   <section class="wrap" style="padding-top:72px; padding-bottom:10px;">
     <h1 class="page-title">Writing</h1>
-    <p class="lede" style="max-width:62ch;">I write to figure out what I think. Most of it falls into three buckets: <span style="color:#C13B2F;">science &amp; tech policy</span>, <span style="color:#24457F;">explainers</span> that try to make hard ideas plain, and <span style="color:#6E5310;">random thoughts</span> that don't fit anywhere else.</p>
+    <p class="lede" style="max-width:62ch;">I write to figure out what I think. Most of it falls into four buckets: <span style="color:#C13B2F;">science &amp; tech policy</span>, <span style="color:#24457F;">explainers</span> that try to make hard ideas plain, step-by-step <span style="color:#2B6148;">tutorials</span>, and <span style="color:#6E5310;">random thoughts</span> that don't fit anywhere else.</p>
   </section>
 
   <div class="wrap tabs">
@@ -42,7 +42,7 @@ const count = (c: Category) => writing.filter((p) => p.category === c).length;
           : <article class={`row ${p.category}`}>{inner}</article>;
       })}
       {cats.filter((c) => count(c) === 0).map((c) => (
-        <div class={`row-empty ${c}`}><em>No {categories[c].label.toLowerCase()} yet.</em>Short, looser notes will show up here.</div>
+        <div class={`row-empty ${c}`}><em>No {categories[c].label.toLowerCase()} yet.</em>{categories[c].empty}</div>
       ))}
     </div>
   </div>
@@ -52,6 +52,7 @@ const count = (c: Category) => writing.filter((p) => p.category === c).length;
   /* category colours: differ in lightness as well as hue, all pass 4.5:1 on the cream paper */
   .pol { --cat: #C13B2F; }
   .exp { --cat: #24457F; }
+  .tut { --cat: #2B6148; }
   .tho { --cat: #6E5310; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 10px; padding: 26px 0 18px; border: 0; border-bottom: 1px solid var(--ink); margin: 0; min-width: 0; }
@@ -79,9 +80,11 @@ const count = (c: Category) => writing.filter((p) => p.category === c).length;
   /* Filtering with no JavaScript: the checked radio hides the other categories. */
   .tabs:has(input[value='pol']:checked) .row:not(.pol),
   .tabs:has(input[value='exp']:checked) .row:not(.exp),
+  .tabs:has(input[value='tut']:checked) .row:not(.tut),
   .tabs:has(input[value='tho']:checked) .row:not(.tho) { display: none; }
   .tabs:has(input[value='pol']:checked) .row-empty.pol,
   .tabs:has(input[value='exp']:checked) .row-empty.exp,
+  .tabs:has(input[value='tut']:checked) .row-empty.tut,
   .tabs:has(input[value='tho']:checked) .row-empty.tho { display: block; }
 
   @media (max-width: 720px) {
